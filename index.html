@@ -7,7 +7,20 @@
 <meta property="og:title" content="Sarthak Goel — Founder. Operator. Investor." />
 <meta property="og:description" content="Tech entrepreneur, YC alum, and investor in private markets and early-stage fintech & AI." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://sarthakgoel.com" />
+<meta property="og:url" content="https://www.sarthakgoel.co/" />
+<meta property="og:site_name" content="Sarthak Goel" />
+<meta property="og:image" content="https://www.sarthakgoel.co/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sarthak Goel — Founder. Operator. Investor." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sarthak Goel — Founder. Operator. Investor." />
+<meta name="twitter:description" content="Tech entrepreneur, YC alum, and investor in private markets and early-stage fintech &amp; AI." />
+<meta name="twitter:image" content="https://www.sarthakgoel.co/og.png" />
+<meta name="theme-color" content="#f5f1ea" />
+<link rel="canonical" href="https://www.sarthakgoel.co/" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>Sarthak Goel — Founder · Operator · Investor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -566,6 +579,27 @@ section { padding: 6rem 2.5rem; position: relative; }
   line-height: 1.5;
   opacity: 0.78;
 }
+.tool-retired { background: var(--ink); color: var(--bone); }
+.tool-retired::before { content: none; }
+.tool-retired:hover { background: var(--ink); color: var(--bone); transform: none; }
+.tool-status {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  letter-spacing: 0.12em;
+}
+.tool-result {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(245, 241, 234, 0.2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+.tool-result b { color: var(--tangerine); font-weight: 500; font-size: 0.85rem; }
 .contact {
   background: var(--klein);
   color: var(--bone);
@@ -935,25 +969,26 @@ section { padding: 6rem 2.5rem; position: relative; }
   </div>
 
   <div class="tools-grid">
-    <a href="https://aistockanalyser.com" target="_blank" rel="noopener" class="tool reveal">
-      <div class="tool-meta">N° 01 — AI · Web</div>
+    <div class="tool tool-retired reveal">
+      <div class="tool-meta">N° 01 — AI · MCP · 2025 <span class="tool-status">Retired</span></div>
       <div class="tool-name">AI Stock Analyser</div>
-      <p class="tool-desc">A conversational portfolio analyser built on Claude and a custom MCP server.</p>
+      <p class="tool-desc">Claude, wired into a live Zerodha portfolio through my own MCP server: plain-English holdings analysis, fundamentals, red flags, even orders.</p>
+      <p class="tool-result"><b>409K</b> launch-post impressions · <b>4K+</b> reactions · <b>198</b> comments</p>
+    </div>
+    <a href="https://chromewebstore.google.com/detail/blinkit-order-stats/oanikfpfnjjdihbfgdlkbpmnjjmmifjg" target="_blank" rel="noopener" class="tool reveal">
+      <div class="tool-meta">N° 02 — Chrome · New</div>
+      <div class="tool-name">Blinkit Wrap</div>
+      <p class="tool-desc">Your year of 10-minute groceries, wrapped: spend, peak hour, top items, story slides.</p>
     </a>
-    <a href="https://www.directchatnow.com" target="_blank" rel="noopener" class="tool reveal">
-      <div class="tool-meta">N° 02 — Web</div>
-      <div class="tool-name">WhatsApp Direct</div>
-      <p class="tool-desc">Because who has time to save contacts these days?</p>
+    <a href="https://blinkit-wrap-bookmarklet.vercel.app/" target="_blank" rel="noopener" class="tool reveal">
+      <div class="tool-meta">N° 03 — Web · New</div>
+      <div class="tool-name">Blinkit Wrap, no install</div>
+      <p class="tool-desc">The same wrap from a single bookmark, so it runs on phones too.</p>
     </a>
     <a href="https://chromewebstore.google.com/detail/your-last-1-year-myntra-w/hhpkmeejbnfbpbfgmddogmggohcncbcl" target="_blank" rel="noopener" class="tool reveal">
-      <div class="tool-meta">N° 03 — Chrome</div>
+      <div class="tool-meta">N° 04 — Chrome</div>
       <div class="tool-name">Myntra Wrap</div>
       <p class="tool-desc">For those who love to visualise their shopping habits — guilty as charged.</p>
-    </a>
-    <a href="https://chrome.google.com/webstore/detail/tab-manager/jgjdflpjmacgigibdhnpccmhfaollfin" target="_blank" rel="noopener" class="tool reveal">
-      <div class="tool-meta">N° 04 — Chrome</div>
-      <div class="tool-name">Tab Manager</div>
-      <p class="tool-desc">Because we all need help taming our browser chaos.</p>
     </a>
     <a href="https://chromewebstore.google.com/detail/plhmambmpeaoonkmogjnhpjchdefdnfh" target="_blank" rel="noopener" class="tool reveal">
       <div class="tool-meta">N° 05 — Chrome</div>
@@ -965,8 +1000,18 @@ section { padding: 6rem 2.5rem; position: relative; }
       <div class="tool-name">Advanced Font Changer</div>
       <p class="tool-desc">Customise website fonts without breaking layout or formatting.</p>
     </a>
+    <a href="https://chrome.google.com/webstore/detail/tab-manager/jgjdflpjmacgigibdhnpccmhfaollfin" target="_blank" rel="noopener" class="tool reveal">
+      <div class="tool-meta">N° 07 — Chrome</div>
+      <div class="tool-name">Tab Manager</div>
+      <p class="tool-desc">Because we all need help taming our browser chaos.</p>
+    </a>
+    <a href="https://iamsarthak.github.io/create-whatsapp-link/" target="_blank" rel="noopener" class="tool reveal">
+      <div class="tool-meta">N° 08 — Web</div>
+      <div class="tool-name">WhatsApp Direct</div>
+      <p class="tool-desc">Because who has time to save contacts these days?</p>
+    </a>
     <a href="https://iamsarthak.github.io/metadata-extract/" target="_blank" rel="noopener" class="tool reveal">
-      <div class="tool-meta">N° 07 — Web</div>
+      <div class="tool-meta">N° 09 — Web</div>
       <div class="tool-name">Metadata Extract</div>
       <p class="tool-desc">A handy tool for pulling metadata out of any file.</p>
     </a>
@@ -983,7 +1028,7 @@ section { padding: 6rem 2.5rem; position: relative; }
         <li><a href="mailto:sarthakgoel1995@gmail.com">Email</a></li>
         <li><a href="https://topmate.io/sarthakgoel" target="_blank" rel="noopener">Topmate</a></li>
         <li><a href="https://www.linkedin.com/in/iamsarthakgoel" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://twitter.com/iamsarthakgoel" target="_blank" rel="noopener">Twitter</a></li>
+        <li><a href="https://x.com/sarthaksg" target="_blank" rel="noopener">X / Twitter</a></li>
       </ul>
     </div>
   </div>
@@ -991,7 +1036,7 @@ section { padding: 6rem 2.5rem; position: relative; }
 
 <footer class="footer">
   <div class="footer-mark">Sarthak Goel<span class="dot"></span></div>
-  <div>© Sarthak Goel · Dubai · Delhi</div>
+  <div>© 2026 Sarthak Goel · Dubai · Delhi</div>
   <div>still coding, still dreaming</div>
 </footer>
 
@@ -1019,7 +1064,7 @@ ld.textContent = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Sarthak Goel",
-  "url": "https://sarthakgoel.com",
+  "url": "https://www.sarthakgoel.co/",
   "jobTitle": "Founder, Operator, Investor",
   "alumniOf": ["Y Combinator", "Indian Institute of Management, Ahmedabad", "MIT", "USICT, GGSIPU"],
   "sameAs": [
