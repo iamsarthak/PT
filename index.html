@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  Hi. If you're reading the source, you're my kind of person.
+  One HTML file, no framework, no trackers, no cookies.
+  There are a few small things hidden on this page. Say hello: https://www.sarthakgoel.co/#hello
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -49,6 +54,9 @@
   --dim: #6f6b63;
   --label: #8a867d;
   --rule: #c9c5bc;
+  --hair: #e6e2d9;
+  --card: #f3f1eb;
+  --fs: 20px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -57,8 +65,11 @@
     --dim: #9a968e;
     --label: #85827b;
     --rule: #55534e;
+    --hair: #2d2c29;
+    --card: #1c1c1a;
   }
 }
+@media (max-width: 480px) { :root { --fs: 18px; } }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -66,22 +77,26 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-  font-size: 20px;
+  font-size: var(--fs);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
+html[data-font="atkinson"] body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: calc(var(--fs) * .92); }
+html[data-font="lexend"] body { font-family: 'Lexend', system-ui, sans-serif; font-size: calc(var(--fs) * .88); }
+html[data-font="mono"] body { font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: calc(var(--fs) * .84); }
 ::selection { background: var(--ink); color: var(--bg); }
 main {
   max-width: 600px;
   margin: 0 auto;
   padding: clamp(48px, 12vw, 128px) 24px 96px;
 }
-h1 { margin: 0 0 28px; font-size: 20px; font-weight: 500; }
+h1 { margin: 0; font-size: 1em; font-weight: 500; }
 h2 { margin: 0 0 14px; font-size: 15px; font-weight: 500; color: var(--label); letter-spacing: .01em; }
-p { margin: 0 0 16px; }
-section { margin-top: 56px; }
-ul { list-style: none; margin: 0; padding: 0; }
+p { margin: 0 0 16px; position: relative; }
+section { margin-top: 64px; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
 li { padding: 7px 0; }
 a {
   color: inherit;
@@ -92,14 +107,66 @@ a {
   transition: text-decoration-color .2s;
 }
 a:hover { text-decoration-color: var(--ink); }
-a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
 .dim { color: var(--dim); }
-.small { font-size: 17px; }
+.small { font-size: .85em; }
 .nowrap { white-space: nowrap; }
-footer { margin-top: 72px; font-size: 15px; color: var(--label); }
-@media (max-width: 480px) {
-  body { font-size: 18px; }
-  section { margin-top: 44px; }
+
+/* Header: name, font button, Dubai clock */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+button {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0;
+  cursor: pointer; text-align: left;
+}
+#aa {
+  flex: none; width: 44px; height: 44px; border: 1px solid var(--hair); border-radius: 50%;
+  font-family: 'Newsreader', Georgia, serif; font-size: 16px; text-align: center; color: var(--dim);
+  transition: border-color .2s, color .2s;
+}
+#aa:hover { border-color: var(--ink); color: var(--ink); }
+#clock { display: block; min-height: 44px; font-size: 15px; color: var(--label); }
+#clock:hover { color: var(--ink); }
+#tip { font-size: 15px; color: var(--dim); margin: 0 0 4px; }
+.intro { margin-top: 24px; }
+[hidden] { display: none !important; }
+
+/* Margin notes: beside the text on wide screens, inline on narrow ones */
+.note {
+  display: block; margin: 6px 0 18px; padding-left: 14px; border-left: 2px solid var(--hair);
+  font-size: 15px; line-height: 1.5; color: var(--dim);
+}
+.note b { display: block; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+@media (min-width: 1180px) {
+  .note { position: absolute; left: calc(100% + 56px); top: 4px; width: 230px; margin: 0; padding: 0; border: 0; }
+}
+
+.beliefs li { display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 9px 0; border-top: 1px solid var(--hair); }
+.beliefs li:last-child { border-bottom: 1px solid var(--hair); }
+.beliefs span { color: var(--label); font-size: 15px; padding-top: 3px; }
+
+/* Wrap my visit */
+#wrap-open button { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; min-height: 44px; }
+#wrap-open button:hover { text-decoration-color: var(--ink); }
+#wrap { margin-top: 28px; border: 1px solid var(--hair); border-radius: 14px; padding: 28px 28px 24px; background: var(--card); }
+#wrap h3 { margin: 0 0 18px; font-size: 15px; font-weight: 500; color: var(--label); }
+#wrap p { margin: 0 0 10px; }
+#wrap .big { font-size: 2em; line-height: 1.1; margin-bottom: 16px; }
+#wrap:focus { outline: none; }
+
+footer { margin-top: 72px; font-size: 15px; line-height: 1.6; color: var(--label); }
+
+/* Print: the page becomes a one-page CV */
+.cv { display: none; }
+@media print {
+  @page { margin: 16mm 18mm; }
+  main { display: none; }
+  body { background: #fff; color: #000; font: 10.5pt/1.45 'Newsreader', Georgia, serif; }
+  .cv { display: block; }
+  .cv h1 { font-size: 20pt; font-weight: 500; margin: 0 0 2pt; }
+  .cv .contact { color: #444; margin: 0 0 16pt; }
+  .cv h2 { font-size: 10.5pt; font-weight: 600; color: #000; margin: 12pt 0 2pt; letter-spacing: 0; }
+  .cv p { margin: 0; }
+  .cv .printed { margin-top: 22pt; color: #666; font-size: 9pt; }
 }
 </style>
 </head>
@@ -107,37 +174,62 @@ footer { margin-top: 72px; font-size: 15px; color: var(--label); }
 <main>
 
 <header>
+<div class="top">
 <h1>Sarthak Goel</h1>
-<p>I’m a tech entrepreneur and Y&nbsp;Combinator alum. I co-founded Invoid, a venture in AI infrastructure, and saw it through to an acquisition.</p>
-<p>Today I’m deep in private markets, fintech and early-stage investing, between Dubai and Delhi.</p>
+<button id="aa" type="button" hidden aria-label="Change the font. Now Newsreader" title="Change the font">Aa</button>
+</div>
+<button id="clock" type="button" hidden></button>
+<p id="tip" hidden></p>
+<div class="intro">
+<p>At 1&nbsp;a.m. one night in 2018, I sat my parents down with a PowerPoint on why I should quit my job and start a company. My parents, and their parents, had worked government jobs their whole lives. In our family, stability was the gold standard.<span class="note"><b>First generation.</b>I became the first entrepreneur in my family at 23.</span></p>
+<p>That company was Invoid. It went through Y&nbsp;Combinator and was acquired. Today I invest in early-stage AI, fintech and consumer businesses, and advise on private markets, between Dubai and Delhi.</p>
+</div>
 </header>
+
+<section aria-labelledby="invoid">
+<h2 id="invoid">The Invoid years</h2>
+<p>Invoid started as AI on retail CCTV cameras. Nobody signed up. My co-founder, also my best friend, left. Y&nbsp;Combinator turned us down twice.<span class="note"><b>First lesson.</b>I was in love with my solution, not anyone’s problem. Talking to customers every day fixed that.</span></p>
+<p>Within three months we pivoted to the problem customers kept describing: onboarding was slow, paper-heavy and full of fraud. We built India’s first RBI-compliant video KYC, and went on to verify millions of people for fintechs including BharatPe, CoinSwitch and Rapido.</p>
+<p>Y&nbsp;Combinator said yes in W21. In 2022 Invoid was acquired by Bureau.id. The news broke on my 28th birthday, the first one I’d celebrated in four years.</p>
+</section>
+
+<section aria-labelledby="after">
+<h2 id="after">After the exit</h2>
+<p>I built a student banking and lending business from zero inside a listed lender, and grew it on word of mouth alone. Then I ran product at a private-markets platform, where we made investor onboarding dramatically faster.</p>
+</section>
 
 <section aria-labelledby="now">
 <h2 id="now">Now</h2>
-<p>I back early-stage AI, fintech and consumer businesses where I have real conviction, and pass quietly where I don’t. I’m SEBI-certified (<span class="nowrap">NISM XIX-D</span>, AIF Category I &amp; II).</p>
-<p>I advise on private-market investments, from sourcing to diligence to portfolio thinking, and scout for an international deep-tech fund.</p>
+<p>I back founders where I have real conviction, and pass quietly where I don’t. I’m SEBI-certified (<span class="nowrap">NISM XIX&#8209;D</span>, AIF Category I &amp; II), advise a family office on private markets, and scout for an international deep-tech fund. MBA from IIM&nbsp;Ahmedabad.</p>
 </section>
 
-<section aria-labelledby="before">
-<h2 id="before">Before</h2>
-<p>Invoid went through Y&nbsp;Combinator in W21 and was acquired in a founder-led, cash-out exit. After that I worked in senior product roles inside a regulated lender and a private-markets platform.</p>
+<section aria-labelledby="believe">
+<h2 id="believe">Things I believe</h2>
+<ol class="beliefs">
+<li><span>1</span>Build for your own pain first. The best products I’ve made started with one user: me.</li>
+<li><span>2</span>Fall in love with the problem, not your idea.</li>
+<li><span>3</span>Asking for help makes you more trusted, not less.</li>
+<li><span>4</span>When customers keep describing the same problem, pivot to it.</li>
+<li><span>5</span>Real conviction, or a quiet pass.</li>
+<li><span>6</span>Be in the thick of things, not watching from the sidelines.</li>
+</ol>
 </section>
 
 <section aria-labelledby="weekends">
 <h2 id="weekends">On weekends</h2>
-<p>I still ship small things to stay close to the metal.</p>
+<p>I still ship small things, almost always to fix something that annoyed me.</p>
 <ul>
+<li><a href="https://chromewebstore.google.com/detail/gaobdjbefgnnmnepikiadbdahmgajknm">Advanced Font Changer</a> <span class="dim">— reading online hurt my eyes, and the problem turned out to be fonts. Now 10,000+ people in 140 countries use it, including readers with dyslexia. Nearly every font in it was asked for in a review.</span></li>
 <li><a href="https://chromewebstore.google.com/detail/blinkit-order-stats/oanikfpfnjjdihbfgdlkbpmnjjmmifjg">Blinkit Wrap</a> <span class="dim">— a year of 10-minute groceries, wrapped. <a href="https://blinkit-wrap-bookmarklet.vercel.app/">No-install version</a>.</span></li>
-<li>AI Stock Analyser <span class="dim">— Claude wired into a live Zerodha portfolio. Retired; the launch post reached 409K people.</span></li>
-<li><a href="https://chromewebstore.google.com/detail/your-last-1-year-myntra-w/hhpkmeejbnfbpbfgmddogmggohcncbcl">Myntra Wrap</a> and <a href="https://chromewebstore.google.com/detail/plhmambmpeaoonkmogjnhpjchdefdnfh">Swiggy Wrap</a> <span class="dim">— the same idea, for clothes and food.</span></li>
-<li><a href="https://chromewebstore.google.com/detail/gaobdjbefgnnmnepikiadbdahmgajknm">Advanced Font Changer</a>, <a href="https://chrome.google.com/webstore/detail/tab-manager/jgjdflpjmacgigibdhnpccmhfaollfin">Tab Manager</a>, <a href="https://iamsarthak.github.io/create-whatsapp-link/">WhatsApp Direct</a>, <a href="https://iamsarthak.github.io/metadata-extract/">Metadata Extract</a></li>
+<li>AI Stock Analyser <span class="dim">— Claude wired into a live Zerodha portfolio through my own MCP server. Retired; the launch post reached 409K people.</span></li>
+<li><a href="https://chromewebstore.google.com/detail/your-last-1-year-myntra-w/hhpkmeejbnfbpbfgmddogmggohcncbcl">Myntra Wrap</a>, <a href="https://chromewebstore.google.com/detail/plhmambmpeaoonkmogjnhpjchdefdnfh">Swiggy Wrap</a>, <a href="https://chrome.google.com/webstore/detail/tab-manager/jgjdflpjmacgigibdhnpccmhfaollfin">Tab Manager</a>, <a href="https://iamsarthak.github.io/create-whatsapp-link/">WhatsApp Direct</a>, <a href="https://iamsarthak.github.io/metadata-extract/">Metadata Extract</a></li>
 </ul>
 </section>
 
-<section aria-labelledby="elsewhere">
-<h2 id="elsewhere">Elsewhere</h2>
-<p>I write about founders, product and private markets for about 15K people on LinkedIn and Instagram, and I mentor early-stage founders.</p>
-<p class="dim small">IIM Ahmedabad · MIT Innovation &amp; Entrepreneurship · B.Tech, GGSIPU. Nasscom Fintech Award, Fidelity “Money Maker” global winner, Smart India Hackathon runner-up.</p>
+<section aria-labelledby="off">
+<h2 id="off">Off the clock</h2>
+<p>Football since my school team. In college I was elected to the student welfare council for a university of 60,000 students. And I write about founders, product and private markets for about 15K people on LinkedIn and Instagram.<span class="note"><b>The ixigo interview.</b>Before Invoid I interned at ixigo, and the founder interviewed me himself.</span></p>
+<p class="dim small">Nasscom Fintech Award · Fidelity “Money Maker” global winner · AWS Architecture Challenge finalist · Smart India Hackathon runner-up (45,000+ entrants) · MIT Innovation &amp; Entrepreneurship</p>
 </section>
 
 <section aria-labelledby="hello">
@@ -146,8 +238,137 @@ footer { margin-top: 72px; font-size: 15px; color: var(--label); }
 <p><a href="mailto:sarthakgoel1995@gmail.com">Email</a> · <a href="https://topmate.io/sarthakgoel">Topmate</a> · <a href="https://www.linkedin.com/in/iamsarthakgoel">LinkedIn</a> · <a href="https://x.com/sarthaksg">X</a></p>
 </section>
 
-<footer>© 2026 Sarthak Goel</footer>
+<p id="wrap-open" hidden style="margin-top: 40px"><button type="button">Wrap my visit →</button></p>
+<div id="wrap" hidden tabindex="-1" role="status">
+<h3>Your visit, wrapped</h3>
+<p class="big" id="w-time"></p>
+<p id="w-fonts"></p>
+<p id="w-found"></p>
+<p class="dim" style="margin-top: 16px">Thanks for reading to the end.</p>
+</div>
+
+<footer>Set in <span id="set-in">Newsreader</span>. One HTML file, no trackers, no cookies. © 2026 Sarthak Goel</footer>
 
 </main>
+
+<div class="cv" aria-hidden="true">
+<h1>Sarthak Goel</h1>
+<p class="contact">sarthakgoel.co · linkedin.com/in/iamsarthakgoel · x.com/sarthaksg</p>
+<h2>Now</h2>
+<p>Early-stage investing in AI, fintech and consumer. Advising a family office on private markets. Scout for an international deep-tech fund. SEBI-certified (NISM XIX-D, AIF Category I &amp; II).</p>
+<h2>After the exit</h2>
+<p>Built a student banking and lending business from zero inside a listed lender. Ran product at a private-markets platform.</p>
+<h2>Invoid · co-founder</h2>
+<p>AI onboarding and India’s first RBI-compliant video KYC. Y Combinator W21. Acquired by Bureau.id, 2022.</p>
+<h2>Built on weekends</h2>
+<p>Advanced Font Changer (10,000+ users) · Blinkit Wrap · AI Stock Analyser (409K launch reach) · Myntra and Swiggy Wrap</p>
+<h2>Education</h2>
+<p>MBA, IIM Ahmedabad · MIT Innovation &amp; Entrepreneurship · B.Tech, GGSIPU</p>
+<h2>Recognition</h2>
+<p>Nasscom Fintech Award · Fidelity “Money Maker” global winner · AWS Architecture Challenge finalist · Smart India Hackathon runner-up</p>
+<p class="printed">Printed from sarthakgoel.co</p>
+</div>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const start = Date.now();
+  const found = new Set();
+
+  // 1. A hello for people who open the console
+  console.log(
+    '%cHi. You opened the console, so you’re my kind of person.\n\n' +
+    'This site is one HTML file: no framework, no trackers, no cookies.\n\n' +
+    'If you’re building something and you read source code for fun,\n' +
+    'I’d like to hear about it: https://www.sarthakgoel.co/#hello\n\n— Sarthak',
+    'font: 13px/1.6 ui-monospace, Menlo, monospace'
+  );
+
+  // 2. The Aa button cycles the page font, a nod to Advanced Font Changer
+  const fonts = [
+    ['Newsreader', ''],
+    ['Atkinson Hyperlegible', 'atkinson'],
+    ['Lexend', 'lexend'],
+    ['IBM Plex Mono', 'mono']
+  ];
+  const seen = new Set([0]);
+  let fi = 0;
+  let loaded = false;
+  const aa = $('#aa');
+  const tip = $('#tip');
+  const loadFonts = () => {
+    if (loaded) return;
+    loaded = true;
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap';
+    document.head.append(l);
+  };
+  aa.addEventListener('pointerenter', loadFonts);
+  aa.addEventListener('focus', loadFonts);
+  aa.addEventListener('click', () => {
+    loadFonts();
+    fi = (fi + 1) % fonts.length;
+    seen.add(fi);
+    found.add('aa');
+    const [name, key] = fonts[fi];
+    if (key) document.documentElement.dataset.font = key;
+    else delete document.documentElement.dataset.font;
+    aa.setAttribute('aria-label', 'Change the font. Now ' + name);
+    $('#set-in').textContent = name;
+    tip.textContent = 'Now set in ' + name + '. I built a font changer that 10,000+ people use, so this page lets you pick yours.';
+    tip.hidden = false;
+  });
+  aa.hidden = false;
+
+  // 3. A live Dubai clock that admits what I'm probably doing
+  const clock = $('#clock');
+  let status = false;
+  const guess = (h) =>
+    h < 7 ? 'probably asleep' :
+    h < 10 ? 'probably on the first coffee' :
+    h < 19 ? 'probably in meetings' :
+    'probably shipping something small';
+  const tick = () => {
+    const d = new Date();
+    const time = d.toLocaleTimeString('en-US', { timeZone: 'Asia/Dubai', hour: 'numeric', minute: '2-digit' }).toLowerCase();
+    const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', hourCycle: 'h23' }).format(d));
+    clock.textContent = 'It’s ' + time + ' in Dubai' + (status ? ', ' + guess(h) + '.' : '');
+  };
+  clock.addEventListener('click', () => { status = !status; found.add('clock'); tick(); });
+  tick();
+  setInterval(tick, 20000);
+  clock.hidden = false;
+
+  // 4. Wrap my visit, in the spirit of the Wrap extensions
+  const open = $('#wrap-open');
+  const wrap = $('#wrap');
+  open.querySelector('button').addEventListener('click', () => {
+    found.add('wrap');
+    const s = Math.max(1, Math.round((Date.now() - start) / 1000));
+    const dur = s < 60 ? s + (s === 1 ? ' second' : ' seconds') : Math.floor(s / 60) + ' min ' + (s % 60) + ' s';
+    $('#w-time').textContent = dur + ' here';
+    $('#w-fonts').textContent = seen.size > 1 ? 'You read it in ' + seen.size + ' different fonts.' : 'You stayed with the default font.';
+    $('#w-found').textContent = 'You found ' + found.size + ' of the hidden things on this page. A few more are still hiding.';
+    open.hidden = true;
+    wrap.hidden = false;
+    wrap.focus();
+  });
+  open.hidden = false;
+
+  // 5. Leave the tab and come back
+  const title = document.title;
+  let away = false;
+  let timer;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { away = true; return; }
+    if (!away) return;
+    away = false;
+    document.title = 'Welcome back.';
+    clearTimeout(timer);
+    timer = setTimeout(() => { document.title = title; }, 2000);
+  });
+}
+</script>
 </body>
 </html>
